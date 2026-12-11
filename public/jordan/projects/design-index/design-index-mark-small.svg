@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 104 104">
+  <rect x="-4" width="104" height="104" fill="#09090B"/>
+  <g fill="#FAFAFA" transform="translate(48 52) scale(.8) translate(-48 -52)">
+    <rect data-card="rear" width="52" height="52" rx="6" transform="matrix(1 -.38 0 1 6 28)" opacity=".45"/>
+    <rect data-card="middle" width="52" height="52" rx="6" transform="matrix(1 -.38 0 1 21 37)" fill="#B0B0B0"/>
+    <rect data-card="front" width="52" height="52" rx="6" transform="matrix(1 -.38 0 1 36 46)"/>
+  </g>
+</svg>

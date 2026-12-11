@@ -1,0 +1,32 @@
+/* Place cd-kit on a component library host or on the document element. */
+.cd-kit {
+  color-scheme: light dark;
+  --cd-background: light-dark(oklch(1 0 0), oklch(.141 .005 285.823));
+  --cd-foreground: light-dark(oklch(.141 .005 285.823), oklch(.985 0 0));
+  --cd-muted: light-dark(oklch(.967 .001 286.375), oklch(.274 .006 286.033));
+  --cd-muted-foreground: light-dark(oklch(.552 .016 285.938), oklch(.705 .015 286.067));
+  --cd-surface: light-dark(oklch(.985 0 0), oklch(.21 .006 285.885));
+  --cd-border: light-dark(oklch(.92 .004 286.32), oklch(.274 .006 286.033));
+  --cd-line: color-mix(in oklab, var(--cd-border) 64%, var(--cd-background));
+  --cd-dimension: light-dark(
+    color-mix(in oklab, oklch(.705 .015 286.067) 60%, var(--cd-background)),
+    color-mix(in oklab, oklch(.37 .013 285.805) 80%, var(--cd-background))
+  );
+  --cd-dimension-foreground: light-dark(oklch(.705 .015 286.067), oklch(.37 .013 285.805));
+  --cd-link: light-dark(oklch(.488 .243 264.376), oklch(.623 .214 259.815));
+  --cd-ring: var(--cd-foreground);
+  --cd-space: .25rem;
+  --cd-radius-control: .375rem;
+  --cd-radius-frame: .75rem;
+  --cd-column: 48rem;
+  --cd-header: 3.75rem;
+  --cd-sans: 'Geist', system-ui, sans-serif;
+  --cd-mono: 'Geist Mono', ui-monospace, monospace;
+  --cd-hatch-ink: color-mix(in oklab, var(--cd-line) 56%, transparent);
+  --cd-hatch: repeating-linear-gradient(315deg, var(--cd-hatch-ink) 0 1px, transparent 1px 50%) 0 0 / 10px 10px;
+  color: var(--cd-foreground);
+  font-family: var(--cd-sans);
+}
+[data-theme='dark'] .cd-kit, .cd-kit[data-theme='dark'] { color-scheme: dark; }
+[data-theme='light'] .cd-kit, .cd-kit[data-theme='light'] { color-scheme: light; }
+.cd-kit :where(*, *::before, *::after) { box-sizing: border-box; }

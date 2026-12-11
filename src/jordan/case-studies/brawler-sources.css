@@ -1,0 +1,54 @@
+.brawler-sources {
+  --logo-height: 28px;
+  --logo-gap: 2.5rem;
+}
+.brawler-sources-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brawler-sources-control {
+  min-height: 2rem;
+  padding: .25rem .625rem;
+  border: 1px solid var(--cd-border);
+  border-radius: var(--cd-radius-control);
+  background: transparent;
+  color: var(--cd-muted-foreground);
+  font: var(--case-mono);
+  cursor: pointer;
+}
+.brawler-sources-control:hover { background: var(--cd-surface); color: var(--cd-foreground); }
+.brawler-sources-viewport { overflow: clip; margin-top: 1rem; padding-block: .5rem; }
+.brawler-sources-viewport:focus-visible { outline: 2px solid var(--cd-ring); outline-offset: 2px; }
+.brawler-sources-track { display: flex; width: max-content; animation: brawler-sources-scroll 60s linear infinite; }
+.brawler-sources-track[data-paused=true],
+.brawler-sources-viewport:focus-visible .brawler-sources-track { animation-play-state: paused; }
+.brawler-sources-list {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--logo-gap);
+  margin: 0;
+  padding: 0;
+  padding-inline-end: var(--logo-gap);
+  list-style: none;
+}
+.brawler-source-logo {
+  display: block;
+  height: var(--logo-height);
+  background-color: light-dark(#18181b, #fafafa);
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+@keyframes brawler-sources-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 40rem) {
+  .brawler-sources { --logo-height: 22px; --logo-gap: 1.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brawler-sources-viewport { overflow-x: auto; }
+  .brawler-sources-track { animation: none; }
+  .brawler-sources-list { padding-inline-end: 0; }
+  .brawler-sources-list[aria-hidden=true], .brawler-sources-control { display: none; }
+}

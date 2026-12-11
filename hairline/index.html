@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" class="cd-kit">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Nine interactive drawing studies for Jordan Chizick’s engineering practice." />
+    <link rel="icon" href="/jordan/jc-favicon.svg" type="image/svg+xml" />
+    <title>Hairline studies · Jordan Chizick</title>
+    <script>
+      try {
+        const stored = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = stored === 'light' || stored === 'dark'
+          ? stored : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/jordan/hairline/main.tsx"></script>
+  </body>
+</html>

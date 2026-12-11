@@ -1,0 +1,131 @@
+.jordan-sections > .cd-pf-contact {
+  border-block-end: 0;
+  padding-block-end: 1px;
+  scroll-margin-block-start: var(--cd-header);
+}
+
+#contact .cd-pf-available-dot { background: var(--cd-foreground); box-shadow: none; }
+#contact .travel-globe[data-variant="footer"] {
+  --text: var(--cd-foreground);
+  --canvas: var(--cd-background);
+  --font-ui: var(--cd-sans);
+  place-self: end;
+  aspect-ratio: 2 / 1;
+}
+
+/* The gallery's centered grid supplies the shared 768px article and desktop gutter. */
+@media (min-width: 75rem) {
+  .jordan-section-rail { padding-block-start: .25rem; }
+}
+
+@media (width < 75rem) {
+  .jordan-section-rail {
+    display: block;
+    min-width: 0;
+    position: relative;
+    padding-inline: 1rem;
+    border-inline: 1px solid var(--cd-line);
+  }
+
+  .jordan-section-rail::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: calc(50% - 50vw);
+    width: 100vw;
+    height: 1px;
+    background: var(--cd-line);
+    content: '';
+    pointer-events: none;
+  }
+
+  .jordan-section-rail .cd-section-index {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .jordan-section-rail .cd-index-title,
+  .jordan-section-rail .cd-index-links[data-open='false'] { display: none; }
+
+  .jordan-section-rail .cd-index-toggle { display: flex; }
+  .jordan-section-rail .cd-index-links[data-open='true'] { margin-block-end: .75rem; }
+}
+
+#contributions {
+  position: relative;
+  padding: 1rem;
+  scroll-margin-block-start: var(--cd-header);
+}
+
+.jordan-sections > .cd-pf-contact::after,
+#contributions::after,
+.jordan-inquiry::after,
+.jordan-sections > .cd-pf-panel::after,
+.jordan-sections > .cd-pf-panel > header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 1px;
+  background: var(--cd-line);
+  pointer-events: none;
+}
+
+#contributions .cd-calendar-range { display: none; }
+.jordan-calendar-frame[aria-busy=true] { min-block-size: 9.625rem; }
+.jordan-calendar-status {
+  margin: 0; color: var(--cd-muted-foreground); font: 400 .75rem/1.5 var(--cd-mono);
+}
+.cd-contributions + .jordan-calendar-status { margin-top: .5rem; }
+.jordan-calendar-status a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+.jordan-intro-list {
+  display: grid;
+  gap: .5rem;
+  margin: 0;
+  padding: 1rem 1rem 1rem 2rem;
+  list-style: disc;
+}
+.jordan-intro-list li::marker { color: var(--cd-dimension); }
+
+.jordan-sections > .cd-pf-panel {
+  position: relative;
+  border-block: 0;
+  scroll-margin-block-start: var(--cd-header);
+}
+
+.jordan-sections > .cd-pf-panel > header {
+  position: relative;
+  padding: 0 1rem 1px;
+  border: 0;
+}
+
+.jordan-sections > .cd-pf-panel > .cd-pf-panel-content { padding: 0; }
+
+/* The preceding section's closing rule forms the top edge of the hatch. */
+.jordan-section-divider {
+  width: 100vw;
+  height: calc(2rem + 1px);
+  margin-inline-start: calc(50% - 50vw);
+  border-block-end: 1px solid var(--cd-line);
+  background: var(--cd-hatch);
+  background-clip: padding-box;
+}
+
+@media (width > 768px) {
+  #contributions .cd-contributions {
+    --cd-calendar-gap: 1px;
+    --cd-calendar-day-row: auto;
+  }
+  #contributions .cd-calendar-grid {
+    width: 100%;
+    grid-template-columns: repeat(var(--cd-weeks), minmax(0, 1fr));
+  }
+  #contributions .cd-calendar-cell {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+

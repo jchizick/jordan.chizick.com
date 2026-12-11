@@ -1,0 +1,41 @@
+#questions .cdc-disclosure { border: 0; }
+#questions .cdc-disclosure + .cdc-disclosure { border-top: 1px solid var(--cd-line); }
+#questions .cdc-disclosure > button {
+  min-height: 3.25rem;
+  padding: .75rem 1rem;
+  font-size: 1rem;
+  letter-spacing: -.025em;
+}
+#questions .cdc-disclosure > button:focus-visible { outline-offset: -3px; }
+#questions .cdc-disclosure-content { padding: 0 1rem 1rem; color: var(--cd-muted-foreground); }
+#questions .cdc-disclosure-content p { max-width: 65ch; }
+
+.jordan-inquiry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  scroll-margin-block-start: var(--cd-header);
+}
+.jordan-inquiry h2 {
+  margin: 0;
+  font: 550 1.875rem/1.2 var(--cd-sans);
+  letter-spacing: -.055em;
+}
+.jordan-inquiry a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--cd-muted-foreground);
+  font: 500 .875rem/1.4 var(--cd-mono);
+}
+.jordan-inquiry a:is(:hover, :focus-visible) { border-color: currentColor; }
+@media (width < 40rem) {
+  .jordan-inquiry { flex-direction: column; align-items: flex-start; padding-block: 1.5rem; }
+}

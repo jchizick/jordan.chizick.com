@@ -1,0 +1,114 @@
+.sf-workshop-tabs { margin-top: 1.25rem; }
+
+.sf-workshop-tabs .cdc-tablist { gap: 0 1.25rem; }
+.sf-workshop-tabs .cdc-tablist button { min-height: 2.75rem; }
+
+.sf-step-list {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+  border: 1px solid var(--cd-border);
+}
+.sf-step-list li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: .875rem;
+}
+.sf-step-list li + li { border-top: 1px solid var(--cd-line); }
+
+.sf-step-list strong {
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.sf-step-list p {
+  margin: .25rem 0 0;
+  color: var(--cd-muted-foreground);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.sf-estimate-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+  margin: 1.25rem 0 0;
+  border: 1px solid var(--cd-border);
+}
+.sf-estimate-rule { padding: 1.25rem; }
+.sf-estimate-rule h3 {
+  margin: .75rem 0 .375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.sf-estimate-rule p, .sf-estimate-check p {
+  margin: 0;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.sf-estimate-preview {
+  padding: 1.25rem;
+  border-inline-start: 1px solid var(--cd-border);
+  background: var(--cd-hatch);
+}
+.sf-estimate-sheet {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--cd-border);
+  background: var(--cd-background);
+}
+.sf-estimate-masthead {
+  margin: 0;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--cd-foreground);
+  font: 600 .75rem/1.5 var(--cd-mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.sf-estimate-sheet h3 {
+  margin: .875rem 0;
+  font-size: 1.5rem;
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+.sf-estimate-sheet dl { margin: 0; }
+.sf-estimate-sheet dl > div {
+  display: grid;
+  grid-template-columns: 8.25rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .75rem;
+  padding: .625rem 0;
+  border-top: 1px solid var(--cd-line);
+}
+.sf-estimate-sheet dt { color: var(--cd-muted-foreground); font: var(--case-mono); }
+.sf-estimate-sheet dd { margin: 0; font-size: .9375rem; line-height: 1.5; }
+.sf-estimate-check {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: inherit;
+  align-items: baseline;
+  padding-block: .875rem;
+  border-top: 1px solid var(--cd-border);
+}
+.sf-estimate-check > * { padding-inline: 1.25rem; }
+
+@media (max-width: 40rem) {
+  .sf-estimate-example { grid-template-columns: 1fr; }
+  .sf-estimate-rule { padding: 1rem; }
+  .sf-estimate-preview { padding: .875rem; border-inline-start: 0; border-top: 1px solid var(--cd-border); }
+  .sf-estimate-sheet { padding: 1rem; }
+  .sf-estimate-sheet dl > div { grid-template-columns: 1fr; gap: .125rem; }
+  .sf-estimate-check { gap: .25rem; }
+  .sf-estimate-check > * { padding-inline: 1rem; }
+}
+
+@media (max-width: 30rem) {
+  .sf-workshop-tabs .cdc-tablist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 .75rem;
+  }
+  .sf-workshop-tabs .cdc-tablist button { text-align: start; }
+}

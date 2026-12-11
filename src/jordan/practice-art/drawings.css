@@ -1,0 +1,40 @@
+.practice-drawing {
+  --practice-paper: var(--cd-background);
+  --practice-edge: color-mix(in oklab, var(--cd-foreground) 43%, var(--practice-paper));
+  --practice-detail: color-mix(in oklab, var(--cd-foreground) 32%, var(--practice-paper));
+  --practice-ghost: color-mix(in oklab, var(--cd-foreground) 18%, var(--practice-paper));
+  --practice-hatch: color-mix(in oklab, var(--cd-foreground) 19%, var(--practice-paper));
+  --practice-ink: color-mix(in oklab, var(--cd-foreground) 58%, var(--practice-paper));
+  --practice-left: color-mix(in oklab, var(--cd-foreground) 5%, var(--practice-paper));
+  --practice-right: color-mix(in oklab, var(--cd-foreground) 9%, var(--practice-paper));
+}
+
+/* These classes also style instances inside SVG use elements. */
+.pa-face { fill: var(--practice-paper); }
+.pa-left { fill: var(--practice-left); }
+.pa-right { fill: var(--practice-right); }
+.pa-detail { fill: none; stroke: var(--practice-detail); }
+.pa-ghost { fill: none; stroke: var(--practice-ghost); }
+.pa-ink { fill: none; stroke: var(--practice-ink); stroke-width: 1.35; }
+.pa-hatch { stroke: none; }
+
+/* In the luminance mask, the faces occlude rear edges and only the linework catches light. */
+.practice-edge-mask {
+  --practice-edge: white;
+  --practice-detail: #bbb;
+  --practice-ghost: #666;
+  --practice-ink: white;
+  --practice-paper: black;
+  --practice-left: black;
+  --practice-right: black;
+}
+
+.practice-glint {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .practice-glint { transition: opacity 120ms ease-out; }
+  .practice-drawing[data-lit] .practice-glint { opacity: 1; }
+}

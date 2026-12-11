@@ -1,0 +1,43 @@
+.jordan-hero {
+  --jordan-grid-step: 2rem;
+  --jordan-hatch-height: calc(2rem + 2px);
+  --cd-dimension: color-mix(in oklab, var(--cd-foreground) 30%, var(--cd-background));
+  --cd-dimension-foreground: color-mix(in oklab, var(--cd-foreground) 43%, var(--cd-background));
+}
+
+/* Anchor the first grid line to the left rail and carry it into both margins. */
+.jordan-hero .cd-pf-cover::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0 var(--jordan-hatch-height);
+  inset-inline-start: var(--pf-rule-start);
+  width: var(--pf-rule-width);
+  background-image:
+    linear-gradient(to right, var(--cd-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cd-line) 1px, transparent 1px);
+  background-size: var(--jordan-grid-step) var(--jordan-grid-step);
+  background-position: max(.5rem, calc((100vw - var(--cd-column)) / 2)) 0;
+  pointer-events: none;
+}
+
+.jordan-hero :is(.cd-pf-profile-type, .cd-pf-avatar-cell, .cd-pf-dimension-value) {
+  background: var(--cd-background);
+}
+
+.jordan-hero .cd-pf-avatar-cell { box-shadow: inset 0 1px 0 var(--cd-line); }
+
+[data-theme='light'] .jordan-hero .cd-pf-avatar { border-color: var(--cd-foreground); }
+
+.jordan-hero .cd-pf-profile-hatch { height: var(--jordan-hatch-height); }
+
+@media (width < 40rem) {
+  .jordan-hero { --jordan-grid-step: 1.5rem; }
+}
+
+@media (min-width: 49rem) {
+  /* Nine grid rows land on the portrait rule at the full drawing width. */
+  .jordan-hero { --jordan-grid-step: calc((2rem + (var(--cd-column) - 2px) * 454 / 1379) / 9); }
+  .jordan-hero .cd-pf-ruler .cd-pf-dimension-line { border-inline: 0; }
+  .jordan-hero .cd-pf-ruler .cd-pf-dimension-value::after { content: 'px' / ''; }
+}

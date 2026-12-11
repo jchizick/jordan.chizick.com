@@ -1,0 +1,13 @@
+.jordan-sections #testimonials .cd-pf-quote {
+  border: 1px solid var(--cd-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.jordan-sections #testimonials .cd-pf-author-badge {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--cd-muted-foreground);
+  border-radius: 0;
+  background: transparent;
+}

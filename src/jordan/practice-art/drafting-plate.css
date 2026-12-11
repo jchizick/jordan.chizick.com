@@ -1,0 +1,51 @@
+.drafting-plate {
+  align-self: start;
+  aspect-ratio: 1;
+  --plate-paper: color-mix(in srgb, var(--cd-surface) 48%, var(--cd-background));
+  --plate-side: color-mix(in srgb, var(--cd-muted) 32%, var(--cd-surface));
+  --plate-edge: color-mix(in srgb, var(--cd-foreground) 74%, var(--cd-background));
+  --plate-grid: color-mix(in srgb, var(--cd-foreground) 17%, transparent);
+  --plate-construction: color-mix(in srgb, var(--cd-foreground) 31%, var(--plate-paper));
+  --plate-hatch-ink: color-mix(in srgb, var(--cd-foreground) 38%, var(--plate-paper));
+  color: var(--cd-foreground);
+  background: var(--plate-paper);
+}
+
+.drafting-plate > svg { display: block; width: 100%; height: auto; }
+.plate-object, .plate-edge-mask { stroke-width: 6.5; stroke-linejoin: round; stroke-linecap: round; }
+.plate-object { stroke: var(--plate-edge); }
+.plate-top { fill: var(--plate-surface-hatch, var(--plate-hatch)); }
+.plate-mirror { --plate-surface-hatch: var(--plate-hatch-reflected); }
+.plate-face, .plate-hatch-ground { fill: var(--plate-paper); }
+.plate-side { fill: var(--plate-side); }
+.plate-line, .plate-gridline, .plate-guides, .plate-hatch-line { fill: none; }
+.plate-gridline { stroke: var(--plate-grid); stroke-width: 5; }
+.plate-frame { stroke: var(--plate-grid); stroke-width: 5; }
+.plate-guides { stroke: var(--plate-construction); stroke-width: 3.4; stroke-dasharray: 17 14; }
+.plate-seat-guide { fill: none; stroke: var(--plate-construction); stroke-width: 4.5; }
+.plate-hatch-line { stroke: var(--plate-hatch-ink); stroke-width: 2.55; }
+
+/* Black faces occlude any rear edges in the luminance mask, just as they do on paper. */
+.plate-edge-mask {
+  --plate-hatch: black;
+  --plate-hatch-reflected: black;
+  --plate-paper: black;
+  --plate-side: black;
+  --plate-construction: black;
+  stroke: white;
+}
+.plate-light { opacity: 0; pointer-events: none; }
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .plate-light { transition: opacity .24s ease-out; }
+  .drafting-plate[data-lit] .plate-light { opacity: 1; }
+}
+@media (forced-colors: active) {
+  .drafting-plate {
+    --plate-paper: Canvas;
+    --plate-side: Canvas;
+    --plate-edge: CanvasText;
+    --plate-hatch-ink: GrayText;
+    --plate-grid: GrayText;
+  }
+  .plate-guides, .plate-light { display: none; }
+}

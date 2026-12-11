@@ -1,0 +1,166 @@
+.jordan-metadata {
+  position: relative;
+  width: min(calc(100% - 1rem), var(--cd-column));
+  margin-inline: auto;
+  border-inline: 1px solid var(--cd-line);
+  color: var(--cd-foreground);
+}
+
+.jordan-metadata > .jordan-section-divider { height: 3rem; }
+
+.jordan-metadata-heading {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .75rem 1rem;
+}
+.jordan-metadata-heading::after,
+.jordan-metadata::after {
+  position: absolute;
+  inset-inline-start: calc(50% - 50vw);
+  inset-block-end: 0;
+  width: 100vw;
+  height: 1px;
+  background: var(--cd-line);
+  content: '';
+  pointer-events: none;
+}
+.jordan-metadata-heading > span {
+  color: var(--cd-background);
+  font: 500 1.875rem/1 var(--cd-sans);
+  letter-spacing: -.04em;
+  -webkit-text-stroke: 1px var(--cd-foreground);
+  paint-order: stroke fill;
+}
+.jordan-metadata-heading p {
+  color: var(--cd-muted-foreground);
+  font: 400 .875rem/1.4 var(--cd-sans);
+}
+
+.jordan-metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--cd-line);
+  font: 400 .875rem/1.25rem var(--cd-mono);
+}
+.jordan-metadata-grid > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .75rem 1rem;
+  overflow-wrap: anywhere;
+  background: var(--cd-background);
+}
+.jordan-metadata-grid dt {
+  color: var(--cd-muted-foreground);
+  font: 500 .625rem/1rem var(--cd-mono);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.jordan-metadata-grid dd { flex: 1; }
+.jordan-metadata-wide { grid-column: span 2; }
+.jordan-metadata-grid ul {
+  display: grid;
+  gap: .25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jordan-metadata-grid .jordan-metadata-inspirations {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+}
+.jordan-metadata-grid a {
+  text-decoration: underline;
+  text-decoration-color: var(--cd-dimension);
+  text-underline-offset: .18em;
+}
+.jordan-metadata-grid a:is(:focus-visible, :hover) { text-decoration-color: currentColor; }
+
+.jordan-metadata-approval {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+.jordan-metadata-signature {
+  display: block;
+  width: min(9rem, 100%);
+  aspect-ratio: 638 / 360;
+  background: currentColor;
+  mask: url('/jordan/signature.svg') left bottom / contain no-repeat;
+}
+.jordan-metadata-approval > :last-child {
+  padding-top: .5rem;
+  border-top: 1px solid var(--cd-line);
+  font: 550 .875rem/1.1 var(--cd-sans);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+.jordan-footer-hatch {
+  height: 2rem;
+  border-block: 1px solid var(--cd-line);
+  background: var(--cd-hatch);
+}
+
+.jordan-footer-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: 1rem;
+  color: var(--cd-muted-foreground);
+  font: 400 .6875rem/1rem var(--cd-mono);
+}
+.jordan-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+}
+.jordan-footer-status::before {
+  content: '';
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.jordan-footer-strip a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: .375rem;
+  min-height: 1.5rem;
+  color: var(--cd-foreground);
+}
+.jordan-footer-strip a:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+@media (width < 40rem) {
+  .jordan-footer-strip {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    grid-auto-rows: minmax(1.5rem, auto);
+    column-gap: .375rem;
+    padding: .125rem .625rem;
+    font-size: .625rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .jordan-metadata-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (forced-colors: active) {
+  .jordan-metadata-heading > span { color: CanvasText; -webkit-text-stroke: 0; }
+  .jordan-metadata-signature { background: CanvasText; forced-color-adjust: none; }
+}

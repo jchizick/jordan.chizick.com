@@ -1,0 +1,85 @@
+.di-workflows {
+  --di-path-accent: light-dark(#6348aa, #baabec);
+}
+
+.di-workflow-board {
+  border: 1px solid var(--cd-border);
+  background: radial-gradient(var(--cd-line) .8px, transparent .9px) 0 0 / .75rem .75rem;
+}
+
+.di-workflow-select {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--cd-border);
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--cd-surface);
+}
+
+.di-workflow-select label {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font: 500 .8125rem/1.4 var(--cd-sans);
+}
+
+.di-workflow-select input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--di-path-accent);
+}
+
+.di-workflow-select label:has(input:focus-visible) {
+  outline: 2px solid var(--cd-ring);
+  outline-offset: -2px;
+}
+
+.di-workflow-map { padding: 1rem; }
+.di-workflow-map + .di-workflow-map { border-top: 1px solid var(--cd-border); }
+.di-workflow-map h3 { margin: 0 0 .75rem; font: 600 .9375rem/1.4 var(--cd-sans); }
+
+.di-workflow-path {
+  --di-connector: 1.125rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--di-connector);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.di-workflow-path li {
+  position: relative;
+  padding: .75rem;
+  border: 1px solid var(--cd-border);
+  background: var(--cd-background);
+}
+
+.di-workflow-path li + li::before {
+  content: '';
+  position: absolute;
+  right: calc(100% + 1px);
+  top: 50%;
+  width: var(--di-connector);
+  border-top: 1px solid var(--di-path-accent);
+}
+
+.di-workflow-stage { display: block; margin-bottom: .5rem; color: var(--di-path-accent); font: var(--case-mono); }
+.di-workflow-path strong { font: 600 .9375rem/1.35 var(--cd-sans); }
+.di-workflow-path p { margin: .25rem 0 0; color: var(--cd-muted-foreground); font-size: .875rem; line-height: 1.5; }
+
+@media (max-width: 40rem) {
+  .di-workflow-path { grid-template-columns: 1fr; --di-connector: .875rem; }
+  .di-workflow-path li + li::before {
+    inset: auto auto calc(100% + 1px) 1rem;
+    width: 0;
+    height: var(--di-connector);
+    border-top: 0;
+    border-left: 1px solid var(--di-path-accent);
+  }
+}

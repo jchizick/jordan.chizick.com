@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" class="cd-kit">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Design Index brings browser-based design tools and a curated reference library into one place for designers and developers." />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/jordan/jc-favicon.svg" type="image/svg+xml" />
+    <title>Design Index — Jordan Chizick</title>
+    <script>
+      try {
+        const stored = localStorage.getItem('theme');
+        document.documentElement.dataset.theme = stored === 'light' || stored === 'dark'
+          ? stored : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/jordan/case-studies/DesignIndex.tsx"></script>
+  </body>
+</html>

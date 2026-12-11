@@ -1,0 +1,95 @@
+.jordan-practices {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jordan-practices > li {
+  display: grid;
+  gap: .5rem;
+  min-width: 0;
+  padding: 1rem 1rem 1.25rem;
+}
+
+.jordan-practices > li + li { border-block-start: 1px solid var(--cd-line); }
+
+.jordan-practices > li > :is(img, .practice-drawing, [data-hairline], .drafting-plate) {
+  display: block;
+  justify-self: center;
+  width: min(100%, 15rem);
+  height: auto;
+  margin-block-end: .5rem;
+}
+
+.jordan-practices h3 {
+  margin: 0;
+  color: var(--cd-foreground);
+  font: 600 1rem/1.25 var(--cd-sans);
+  letter-spacing: -.035em;
+}
+
+.jordan-practices p {
+  color: var(--cd-muted-foreground);
+  font: 400 .875rem/1.55 var(--cd-sans);
+}
+
+.jordan-practices [data-hairline] {
+  --hairline-plate: var(--cd-background);
+  --hairline-hi: var(--cd-foreground);
+  --hairline-edge: color-mix(in oklab, var(--cd-foreground) 76%, var(--cd-background));
+  --hairline-mid: color-mix(in oklab, var(--cd-foreground) 54%, var(--cd-background));
+  --hairline-lo: color-mix(in oklab, var(--cd-foreground) 27%, var(--cd-background));
+  --hairline-stroke: .68px;
+  --practice-top: color-mix(in oklab, var(--cd-foreground) 5%, var(--cd-background));
+}
+
+.jordan-practices > li > [data-hairline] { margin-block: .3rem .2rem; }
+.jordan-practices :is(.ax-top, .ax-face, .ax-side) { stroke: var(--hl-edge); }
+.jordan-practices .ax-top { fill: var(--practice-top-hatch); }
+.jordan-practices .ax-face { fill: var(--cd-background); }
+.jordan-practices .ax-side { fill: color-mix(in oklab, var(--cd-foreground) 2%, var(--cd-background)); }
+.jordan-practices .ax-detail { fill: none; stroke: var(--hl-mid); stroke-width: .5px; }
+.jordan-practices :is(.ax-guide, .ax-measure) {
+  fill: none;
+  stroke: color-mix(in oklab, var(--cd-foreground) 36%, var(--cd-background));
+  stroke-width: .55px;
+}
+.jordan-practices .ax-guide { stroke-dasharray: 2.5 2.5; }
+.jordan-practices .ax-hatch-paper { fill: var(--practice-top); stroke: none; }
+.jordan-practices .ax-hatch-line {
+  fill: none;
+  stroke: var(--hl-lo);
+  stroke-width: .8;
+  vector-effect: none;
+}
+.jordan-practices [data-hairline] .hi { stroke: var(--hl-hi); }
+
+@media (prefers-reduced-motion: reduce) {
+  .jordan-practices [data-hairline] svg * { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .jordan-practices [data-hairline] {
+    --hairline-plate: Canvas;
+    --hairline-hi: Highlight;
+    --hairline-edge: CanvasText;
+    --hairline-mid: CanvasText;
+    --hairline-lo: GrayText;
+    --practice-top: Canvas;
+  }
+  .jordan-practices :is(.ax-face, .ax-side) { fill: Canvas; }
+  .jordan-practices :is(.ax-guide, .ax-measure) { stroke: GrayText; }
+}
+
+@media (min-width: 40rem) {
+  .jordan-practices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jordan-practices > li {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .jordan-practices > li + li {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--cd-line);
+  }
+}

@@ -1,0 +1,80 @@
+.cd-wordmark {
+  --cd-wordmark-limit: 100%;
+  min-width: 0;
+  color: var(--cd-foreground, CanvasText);
+  background: var(--cd-background, Canvas);
+}
+.cd-wordmark-width {
+  width: calc(100% - 1rem);
+  max-width: var(--cd-wordmark-limit);
+  margin-inline: auto;
+}
+.cd-wordmark-stage {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--cd-line, GrayText);
+  border-bottom: 1px solid color-mix(in oklab, currentColor 15%, var(--cd-background, Canvas));
+}
+.cd-wordmark-stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 25% 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, light-dark(transparent, rgb(228 228 231 / .3)), transparent);
+}
+.cd-wordmark-art {
+  display: block;
+  height: auto;
+}
+.cd-wordmark-hero .cd-wordmark-width { max-width: 100%; }
+.cd-wordmark-hero .cd-wordmark-stage { border: 0; }
+.cd-wordmark-hero .cd-wordmark-stage::after { display: none; }
+.cd-wordmark-hatch { stroke: var(--cd-line, GrayText); }
+.cd-wordmark-hero .cd-wordmark-hatch { stroke: color-mix(in oklab, currentColor 20%, var(--cd-background, Canvas)); }
+.cd-wordmark-hero .cd-wordmark-outline { stroke-opacity: .28; }
+.cd-wordmark-edge-paper { stroke: var(--cd-background, Canvas); }
+.cd-wordmark-ruler {
+  position: relative;
+  height: 2rem;
+  color: var(--cd-dimension, GrayText);
+  font: 400 .75rem/1 var(--cd-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+.cd-wordmark-ruler::before, .cd-wordmark-ruler::after {
+  content: '';
+  position: absolute;
+  inset-block: .25rem 0;
+  width: 1px;
+  background: currentColor;
+}
+.cd-wordmark-ruler::before { left: 0; }
+.cd-wordmark-ruler::after { right: 0; }
+.cd-wordmark-dimension {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+.cd-wordmark-dimension i {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+.cd-wordmark-dimension svg {
+  position: absolute;
+  top: -3px;
+  left: 0;
+}
+.cd-wordmark-dimension i:last-child svg { left: auto; right: 0; transform: scaleX(-1); }
+@media (min-width: 40rem) { .cd-wordmark { --cd-wordmark-limit: 40rem; } }
+@media (min-width: 48rem) { .cd-wordmark { --cd-wordmark-limit: 48rem; } }
+@media (min-width: 64rem) { .cd-wordmark { --cd-wordmark-limit: 64rem; } }
+@media (min-width: 80rem) { .cd-wordmark { --cd-wordmark-limit: 80rem; } }
+@media (min-width: 96rem) { .cd-wordmark { --cd-wordmark-limit: 96rem; } }
+@media (forced-colors: active) {
+  .cd-wordmark-art { color: CanvasText; }
+  .cd-wordmark .cd-wordmark-hatch, .cd-wordmark .cd-wordmark-outline { stroke: CanvasText; stroke-opacity: 1; }
+}

@@ -1,0 +1,162 @@
+.jordan-project {
+  min-width: 0;
+  scroll-margin-block-start: calc(var(--cd-header) + .5rem);
+}
+
+.jordan-project + .jordan-project { border-block-start: 1px solid var(--cd-line); }
+
+.jordan-project-header {
+  --project-rail: 3.5rem;
+  --project-action: 1.75rem;
+  --project-end: .625rem;
+  position: relative;
+}
+
+.jordan-project-header h3 { margin: 0; }
+
+.jordan-project-toggle {
+  display: grid;
+  grid-template-columns: var(--project-rail) minmax(0, 1fr) repeat(2, var(--project-action));
+  align-items: center;
+  width: 100%;
+  min-height: 4.875rem;
+  margin: 0;
+  padding: 0 var(--project-end) 0 0;
+  border: 0;
+  color: var(--cd-foreground);
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.jordan-project-icon {
+  display: grid;
+  align-self: stretch;
+  place-items: center;
+  border-inline-end: 1px dashed var(--cd-line);
+}
+
+.jordan-project-icon > :is(svg, img, .project-icon-monochrome) {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--cd-muted-foreground);
+}
+
+.jordan-project-icon > svg { padding: .1875rem; }
+
+[data-theme='light'] .jordan-project-icon > img {
+  filter: grayscale(1) invert(1) contrast(1.15);
+}
+
+[data-theme='light'] .jordan-project-icon > .project-icon-monochrome {
+  background: #fff;
+}
+
+[data-theme='light'] .jordan-project-icon > .project-icon-monochrome > span {
+  background: #000;
+}
+
+.jordan-project-label {
+  display: grid;
+  min-width: 0;
+  gap: .25rem;
+  padding: .75rem .375rem .75rem 1rem;
+}
+
+.jordan-project-title {
+  color: var(--cd-foreground);
+  font: 600 1rem/1.35 var(--cd-sans);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.jordan-project-period {
+  color: var(--cd-muted-foreground);
+  font: 400 .875rem/1.5 var(--cd-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.jordan-project-chevron {
+  grid-column: 4;
+  justify-self: center;
+  width: 1rem;
+  height: 1rem;
+  color: var(--cd-muted-foreground);
+}
+
+.jordan-project-toggle[aria-expanded="true"] .jordan-project-chevron { transform: rotate(90deg); }
+
+.jordan-project-header .jordan-project-link {
+  position: absolute;
+  inset-inline-end: calc(var(--project-end) + var(--project-action));
+  top: 50%;
+  display: grid;
+  width: var(--project-action);
+  height: 2rem;
+  place-items: center;
+  transform: translateY(-50%);
+  color: var(--cd-muted-foreground);
+  text-decoration: none;
+}
+
+.jordan-project-link svg { display: block; width: 1rem; height: 1rem; }
+
+@media (hover: hover) {
+  .jordan-project-toggle:hover { background: var(--cd-surface); }
+  .jordan-project-link:hover { color: var(--cd-foreground); background: var(--cd-muted); }
+}
+
+#projects :is(.jordan-project-toggle, .jordan-project-link):focus-visible {
+  outline: 2px solid var(--cd-foreground);
+  outline-offset: -2px;
+}
+
+.jordan-project-body {
+  padding: 1rem;
+  border-block-start: 1px solid var(--cd-line);
+  color: var(--cd-foreground);
+  font: 400 .9375rem/1.6 var(--cd-sans);
+}
+
+.jordan-project-body[hidden] { display: none; }
+.jordan-project-body > p { margin: 0; }
+.jordan-project-body a { text-underline-offset: .18em; }
+.jordan-project-body .jordan-project-study {
+  display: inline-flex; gap: .4rem; align-items: center; margin-top: 1rem;
+  font-weight: 550; text-decoration: underline;
+}
+
+.jordan-project-features {
+  margin: 1rem 0 0;
+  padding-inline-start: 1.5rem;
+  list-style: disc;
+}
+
+.jordan-project-features li { padding-inline-start: .25rem; }
+.jordan-project-features li + li { margin-block-start: .45rem; }
+.jordan-project-features li::marker { color: var(--cd-muted-foreground); }
+
+.jordan-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jordan-project-tags li {
+  max-width: 100%;
+  padding: .0625rem .375rem;
+  border: 1px solid var(--cd-border);
+  background: var(--cd-surface);
+  color: var(--cd-muted-foreground);
+  font: 450 .75rem/1.5 var(--cd-mono);
+}
+
+@media (max-width: 30rem) {
+  .jordan-project-header { --project-rail: 2.75rem; --project-end: .25rem; }
+  .jordan-project-label { padding-inline-start: .75rem; }
+  .jordan-project-body { padding-inline: .75rem; }
+}

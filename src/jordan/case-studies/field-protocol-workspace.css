@@ -1,0 +1,77 @@
+.fp-workspace-tabs, .fp-trip-note {
+  margin: 1.25rem 0 0;
+}
+
+.fp-workspace-tabs .cdc-tablist {
+  gap: 0 clamp(.375rem, 2vw, 1.25rem);
+}
+.fp-workspace-tabs .cdc-tablist button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+.fp-workspace-features, .fp-trip-note-readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+.fp-workspace-features, .fp-trip-note { border: 1px solid var(--cd-border); }
+.fp-workspace-features > div, .fp-trip-note-readings > div { padding: 1rem; }
+.fp-workspace-features > div + div, .fp-trip-note-readings > div + div {
+  border-inline-start: 1px dashed var(--cd-border);
+}
+.fp-workspace-features dt, .fp-trip-next strong {
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.fp-workspace-features dd {
+  margin: .375rem 0 0;
+  color: var(--cd-muted-foreground);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.fp-trip-note figcaption, .fp-trip-next {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .375rem 1rem;
+  padding: .75rem 1rem;
+}
+.fp-trip-note figcaption {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--cd-border);
+  font: 550 .8125rem/1.5 var(--cd-mono);
+}
+.fp-trip-note figcaption span { color: var(--cd-muted-foreground); font: var(--case-mono); }
+.fp-trip-note-readings dd { margin: .375rem 0 0; font-size: .9375rem; line-height: 1.5; }
+.fp-trip-score strong {
+  display: block;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 550;
+  letter-spacing: -.065em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.fp-trip-note-readings .fp-prep-tally {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .25rem;
+  max-width: 11rem;
+  margin-top: .75rem;
+}
+.fp-prep-tally span {
+  height: .625rem;
+  border: 1px solid var(--cd-muted-foreground);
+}
+.fp-prep-tally [data-complete='true'] { background: var(--cd-muted-foreground); }
+.fp-trip-next { border-top: 1px solid var(--cd-border); background: var(--cd-surface); }
+
+@media (max-width: 34rem) {
+  .fp-workspace-features, .fp-trip-note-readings { grid-template-columns: 1fr; }
+  .fp-workspace-features > div + div, .fp-trip-note-readings > div + div {
+    border-inline-start: 0;
+    border-top: 1px dashed var(--cd-border);
+  }
+}

@@ -1,0 +1,140 @@
+@font-face {
+  font-family: 'DMT Bebas Neue';
+  src: url('/jordan/projects/daniels-massage-therapy/bebas-neue-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DMT Inter';
+  src: url('/jordan/projects/daniels-massage-therapy/inter-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.dmt-kit {
+  --dmt-ink: #0d0f10;
+  --dmt-orange: #e96232;
+  --dmt-blue: #32b2e9;
+  --dmt-cream: #eef0e6;
+  margin-block-start: 1.25rem;
+}
+.dmt-kit .cdc-tablist { gap: 0 clamp(.625rem, 2vw, 1.25rem); }
+.dmt-kit .cdc-tablist button { min-height: 2.75rem; }
+.dmt-kit .cdc-tabpanel { margin-top: .875rem; padding: 0; border: 1px solid var(--cd-border); }
+.dmt-kit :is(figure, blockquote, dl, dd, ul, p) { margin: 0; }
+.dmt-kit ul { padding: 0; list-style: none; }
+.dmt-kit img { display: block; max-width: 100%; }
+.dmt-kit .dmt-texture {
+  color: var(--dmt-cream);
+  background: var(--dmt-ink) url('/jordan/projects/daniels-massage-therapy/texture.png') repeat;
+}
+.dmt-spec-label, .dmt-mark-pair figcaption {
+  color: #dadbd6;
+  font: var(--case-mono);
+}
+
+.dmt-voice, .dmt-type {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+.dmt-voice-opener, .dmt-type figure {
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+.dmt-voice-opener {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dmt-voice-opener blockquote {
+  max-width: 18ch;
+  border-inline-start: 3px solid var(--dmt-orange);
+  padding-inline-start: .75rem;
+  font: 400 clamp(1.5rem, 3.2vw, 2rem)/1.16 'DMT Inter', sans-serif;
+  letter-spacing: -.04em;
+  text-wrap: pretty;
+}
+.dmt-voice-opener p, .dmt-voice-details p {
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.dmt-voice-opener p { color: #c4c5bf; }
+.dmt-voice-details > div { padding: 1rem 1.125rem; }
+.dmt-voice-details > div + div { border-top: 1px dashed var(--cd-line); }
+.dmt-voice-details q {
+  display: block;
+  margin: .45rem 0 .25rem;
+  font: 500 1rem/1.45 var(--cd-sans);
+  letter-spacing: -.02em;
+}
+.dmt-voice-details p { color: var(--cd-muted-foreground); }
+
+.dmt-mark-pair { display: grid; grid-template-columns: 2fr 1fr; }
+.dmt-mark-pair figure { min-width: 0; padding: 1rem; text-align: center; }
+.dmt-mark-pair figure + figure { border-inline-start: 1px dashed #4b4e4c; }
+.dmt-mark-pair figure > div {
+  display: grid;
+  min-height: 6rem;
+  margin-bottom: .5rem;
+  place-items: center;
+}
+.dmt-banner { width: min(100%, 13rem); }
+.dmt-flame { width: 2.5rem; }
+.dmt-palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dmt-palette li { display: grid; gap: .18rem; padding: .875rem; border-block-start: 1px solid var(--cd-border); }
+.dmt-palette li + li { border-inline-start: 1px dashed var(--cd-line); }
+.dmt-chip { height: 1.45rem; margin-bottom: .375rem; border: 1px solid var(--cd-border); }
+.dmt-palette strong { font: 600 .9375rem/1.4 var(--cd-sans); }
+.dmt-palette code { color: var(--cd-muted-foreground); font: var(--case-mono); }
+.dmt-palette li > span:last-child { font-size: .8125rem; line-height: 1.45; }
+
+.dmt-type figcaption { margin-bottom: 1.25rem; }
+.dmt-type-display p {
+  max-width: 12ch;
+  font: 400 clamp(2.75rem, 5vw, 3.75rem)/.95 'DMT Bebas Neue', Impact, sans-serif;
+}
+.dmt-type-display p::after {
+  display: block;
+  width: 2rem;
+  height: .2rem;
+  margin-top: .8rem;
+  background: var(--dmt-orange);
+  content: '';
+}
+.dmt-type-body p {
+  max-width: 19ch;
+  font: 400 clamp(1.125rem, 2vw, 1.375rem)/1.38 'DMT Inter', sans-serif;
+  letter-spacing: -.02em;
+}
+.dmt-type-body p + p { margin-top: .875rem; }
+
+.dmt-photos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
+.dmt-photos figure { display: grid; grid-template-rows: auto 1fr; }
+.dmt-photos figure + figure { border-inline-start: 1px solid var(--cd-border); }
+.dmt-photos img { width: 100%; height: clamp(8.5rem, 23vw, 13rem); object-fit: cover; object-position: center 25%; background: var(--dmt-ink); }
+.dmt-photos .dmt-kit-portrait { object-fit: contain; object-position: center bottom; padding-top: .5rem; }
+.dmt-photos figcaption { padding: .5rem .75rem; font: var(--case-mono); }
+.dmt-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dmt-benefits li { display: grid; justify-items: center; gap: .5rem; padding: 1rem .25rem; }
+.dmt-benefits li + li { border-inline-start: 1px dashed #4b4e4c; }
+.dmt-benefits span {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px dotted var(--dmt-blue);
+  border-radius: 50%;
+}
+.dmt-benefits img { width: 1.8rem; height: 1.8rem; object-fit: contain; }
+.dmt-benefits strong { font: 400 1.375rem/1 'DMT Bebas Neue', Impact, sans-serif; }
+
+@media (max-width: 36rem) {
+  .dmt-kit .cdc-tablist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; }
+  .dmt-kit .cdc-tablist button { text-align: start; }
+  .dmt-voice, .dmt-type { grid-template-columns: 1fr; }
+  .dmt-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dmt-palette li:nth-child(odd) { border-inline-start: 0; }
+}

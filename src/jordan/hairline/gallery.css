@@ -1,0 +1,30 @@
+.hl-gallery {
+  width: min(calc(100% - 1rem), var(--cd-column));
+  margin: 0 auto 4rem;
+  border: 1px solid var(--cd-line);
+  border-top: 0;
+}
+.hl-intro { padding: 2.5rem 1rem 1.5rem; border-bottom: 1px solid var(--cd-line); }
+.hl-intro h1 { font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -.06em; font-weight: 600; }
+.hl-intro p { margin-top: .625rem; color: var(--cd-muted-foreground); font-size: .9375rem; }
+.hl-intro nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.25rem; }
+.hl-intro nav a { font: .75rem/1.5 var(--cd-mono); text-decoration: underline; text-decoration-color: var(--cd-dimension); text-underline-offset: 4px; }
+.hl-intro nav a:hover { text-decoration-color: currentColor; }
+.hl-practice + .hl-practice { border-top: 1px solid var(--cd-line); }
+.hl-practice h2 { padding: .625rem 1rem; border-bottom: 1px solid var(--cd-line); font-size: 1.375rem; line-height: 1.25; letter-spacing: -.045em; font-weight: 600; }
+.hl-practice ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
+.hl-practice li + li { border-inline-start: 1px dashed var(--cd-line); }
+.hl-study { display: flex; flex-direction: column; align-items: stretch; height: 100%; }
+.hl-study img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: contain; }
+.hl-caption { display: grid; gap: .375rem; padding: 0 1rem 1.125rem; }
+.hl-caption strong { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-size: 1rem; font-weight: 600; line-height: 1.33; letter-spacing: -.025em; }
+.hl-caption strong span { color: var(--cd-muted-foreground); font: .875rem/1 var(--cd-mono); }
+.hl-gesture { font-size: .8125rem; line-height: 1.5; color: var(--cd-muted-foreground); }
+.hl-study:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 3px; }
+.hl-gallery .hl-study:focus-visible { outline-offset: -3px; }
+@media (max-width: 639px) {
+  .hl-practice ul { grid-template-columns: 1fr; }
+  .hl-practice li + li { border-inline-start: 0; border-top: 1px dashed var(--cd-line); }
+  .hl-study img { width: min(100%, 18rem); align-self: center; }
+  .hl-intro { padding-top: 2rem; }
+}
