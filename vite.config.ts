@@ -50,6 +50,7 @@ export default defineConfig({
         syntheticFoundry: fileURLToPath(new URL('./projects/synthetic-foundry/index.html', import.meta.url)),
         danielsMassageTherapy: fileURLToPath(new URL('./projects/daniels-massage-therapy/index.html', import.meta.url)),
         hairline: fileURLToPath(new URL('./hairline/index.html', import.meta.url)),
+        illustrationComparison: fileURLToPath(new URL('./what-i-do/compare/index.html', import.meta.url)),
         fieldnotesRedirect: fileURLToPath(new URL('./projects/fieldnotes/index.html', import.meta.url)),
         legacyJordan: fileURLToPath(new URL('./jordan/index.html', import.meta.url)),
         legacyFieldProtocol: fileURLToPath(new URL('./jordan/projects/field-protocol/index.html', import.meta.url)),

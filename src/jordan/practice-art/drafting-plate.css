@@ -11,10 +11,16 @@
   background: var(--plate-paper);
 }
 
+.drafting-plate:is([data-treatment="wide-hatch"], [data-treatment="tonal"]) { --plate-edge-width: 9.2; }
+.drafting-plate[data-treatment="wide-hatch"] { --plate-hatch-width: 3.8; }
+.drafting-plate[data-treatment="tonal"] .plate-object {
+  --plate-top-tone: color-mix(in srgb, var(--cd-foreground) 6%, var(--plate-paper));
+}
+
 .drafting-plate > svg { display: block; width: 100%; height: auto; }
-.plate-object, .plate-edge-mask { stroke-width: 6.5; stroke-linejoin: round; stroke-linecap: round; }
+.plate-object, .plate-edge-mask { stroke-width: var(--plate-edge-width, 6.5); stroke-linejoin: round; stroke-linecap: round; }
 .plate-object { stroke: var(--plate-edge); }
-.plate-top { fill: var(--plate-surface-hatch, var(--plate-hatch)); }
+.plate-top { fill: var(--plate-top-tone, var(--plate-surface-hatch, var(--plate-hatch))); }
 .plate-mirror { --plate-surface-hatch: var(--plate-hatch-reflected); }
 .plate-face, .plate-hatch-ground { fill: var(--plate-paper); }
 .plate-side { fill: var(--plate-side); }
@@ -23,7 +29,7 @@
 .plate-frame { stroke: var(--plate-grid); stroke-width: 5; }
 .plate-guides { stroke: var(--plate-construction); stroke-width: 3.4; stroke-dasharray: 17 14; }
 .plate-seat-guide { fill: none; stroke: var(--plate-construction); stroke-width: 4.5; }
-.plate-hatch-line { stroke: var(--plate-hatch-ink); stroke-width: 2.55; }
+.plate-hatch-line { stroke: var(--plate-hatch-ink); stroke-width: var(--plate-hatch-width, 2.55); }
 
 /* Black faces occlude any rear edges in the luminance mask, just as they do on paper. */
 .plate-edge-mask {
@@ -47,5 +53,7 @@
     --plate-hatch-ink: GrayText;
     --plate-grid: GrayText;
   }
+  .drafting-plate[data-treatment="tonal"] .plate-object { --plate-top-tone: Canvas; }
+  .drafting-plate[data-treatment="tonal"] .plate-edge-mask { forced-color-adjust: none; }
   .plate-guides, .plate-light { display: none; }
 }

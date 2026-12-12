@@ -1,18 +1,16 @@
 import { useId, type ReactNode } from 'react'
 import { JordanPhoto } from '../JordanPhoto'
 import { JordanHeader } from '../JordanHeader'
-import { SiteFooter } from '../shared/SiteFooter'
-import { jordanHeroWordmark } from '../shared/footer-wordmark-artwork'
+import { JordanMetadataFooter } from '../JordanMetadataFooter'
 import { ProjectIcon } from '../ProjectIcon'
 import { SocialLinks } from '../shared/Portfolio'
 import { socialLinks } from '../social-links'
 import { projects, type Project } from '../project-data'
+import { projectsUrl } from '../site'
 import '../shared/fonts.css'
 import '../shared/tokens.css'
 import '../shared/site-shell.css'
 import './case-study.css'
-
-const projectsUrl = '/#projects'
 
 function CaseClosing({ project }: { project: Project }) {
   const index = projects.findIndex(item => item.slug === project.slug)
@@ -87,9 +85,7 @@ export function CaseStudy({ project, category, audience, scope, stats, leadFigur
       </article>
       <CaseClosing project={project} />
     </main>
-    <SiteFooter artwork={jordanHeroWordmark} label="JORDAN">
-      <a href={projectsUrl}><span aria-hidden="true">←</span> All projects</a>
-    </SiteFooter>
+    <JordanMetadataFooter />
   </div>
 }
 

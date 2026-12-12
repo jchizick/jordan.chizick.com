@@ -1,6 +1,5 @@
-import { useEffect, useId, useRef } from 'react'
+import { useId } from 'react'
 import { axonometricLetters } from './axonometric-letters'
-import { bindAxonometricLight } from './axonometric-light'
 import './axonometric-wordmark.css'
 
 // The viewBox and construction points share the coordinates of the source drawing.
@@ -8,34 +7,20 @@ const groundCorners = [[626, 560], [857, 556], [1063, 563], [1292, 562], [1524, 
 
 export function AxonometricWordmark() {
   const id = useId()
-  const stage = useRef<HTMLDivElement>(null)
-  const light = useRef<SVGRadialGradientElement>(null)
   const hatchFill = `url(#${id}-hatch)`
-  const edgeLight = `url(#${id}-light)`
-
-  useEffect(() => {
-    if (stage.current && light.current) return bindAxonometricLight(stage.current, light.current)
-  }, [])
 
   function face(path: string, surface: 'front' | 'side' | 'top') {
-    return <g key={path}>
-      <path d={path} className={`jordan-axon-face jordan-axon-${surface}`}
-        fill={surface === 'top' ? hatchFill : undefined} fillRule="evenodd" />
-      <path d={path} className="jordan-axon-light" stroke={edgeLight} fill="none" />
-    </g>
+    return <path key={path} d={path} className={`jordan-axon-face jordan-axon-${surface}`}
+      fill={surface === 'top' ? hatchFill : undefined} fillRule="evenodd" />
   }
 
-  return <div ref={stage} className="jordan-axon" aria-hidden="true">
+  return <div className="jordan-axon" aria-hidden="true">
     <svg viewBox="552 162 1379 454" focusable="false">
       <defs>
         <pattern id={`${id}-hatch`} patternUnits="userSpaceOnUse" width="11" height="11">
           <rect width="11" height="11" className="jordan-axon-top-paper" />
           <path d="M-2 2L2 -2M-1 12L12 -1M9 13L13 9" className="jordan-axon-hatching" />
         </pattern>
-        <radialGradient id={`${id}-light`} ref={light} gradientUnits="userSpaceOnUse" cx="1242" cy="385" r="220">
-          <stop stopColor="currentColor" stopOpacity=".75" />
-          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-        </radialGradient>
       </defs>
       <g className="jordan-axon-guides">
         {groundCorners.map(([x, y]) => <path key={x} transform={`translate(${x} ${y})`}

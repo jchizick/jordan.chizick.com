@@ -1,8 +1,11 @@
-import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { bindAxonometricLight } from '../axonometric-light'
+import { observePlateWidth } from './observePlateWidth'
 import './drafting-plate.css'
 
 const gridPitch = 1900 / 22
+
+export type PlateTreatment = 'current' | 'wide-hatch' | 'tonal'
 
 // The sheet's construction axes use the same registration as the traced parts.
 const guides = `
@@ -13,26 +16,46 @@ const guides = `
   M232 1301L1179 1850 M1816 1301L869 1850
 `
 
-export function DraftingPlate({ projections, children }: { projections: string, children: ReactNode }) {
+interface DraftingPlateProps {
+  projections: string
+  children: ReactNode
+  treatment?: PlateTreatment | 'adaptive'
+}
+
+export function DraftingPlate({ projections, children, treatment: requestedTreatment = 'current' }: DraftingPlateProps) {
   const id = useId()
   const stage = useRef<HTMLDivElement>(null)
   const light = useRef<SVGRadialGradientElement>(null)
+  const [adaptiveTreatment, setAdaptiveTreatment] = useState<'wide-hatch' | 'current'>('current')
+  const treatment = requestedTreatment === 'adaptive' ? adaptiveTreatment : requestedTreatment
   const hatch = `url(#${id}-hatch)`
+  const hatchPitch = treatment === 'wide-hatch' ? 34 : 17
+  const hatchLines = `
+    M-1 1L1 -1
+    M-1 ${hatchPitch + 1}L${hatchPitch + 1} -1
+    M${hatchPitch - 1} ${hatchPitch + 1}L${hatchPitch + 1} ${hatchPitch - 1}
+  `
+
+  useLayoutEffect(() => {
+    if (requestedTreatment === 'adaptive' && stage.current) {
+      return observePlateWidth(stage.current, pixels => setAdaptiveTreatment(pixels < 300 ? 'wide-hatch' : 'current'))
+    }
+  }, [requestedTreatment])
 
   useEffect(() => {
     if (stage.current && light.current) return bindAxonometricLight(stage.current, light.current)
   }, [])
 
-  return <div ref={stage} className="drafting-plate" aria-hidden="true"
+  return <div ref={stage} className="drafting-plate" data-treatment={treatment} aria-hidden="true"
     style={{ '--plate-hatch': hatch, '--plate-hatch-reflected': `url(#${id}-reverse)` } as CSSProperties}>
     <svg viewBox="0 0 2048 2048" focusable="false">
       <defs>
         <pattern id={`${id}-grid`} x="74" y="74" width={gridPitch} height={gridPitch} patternUnits="userSpaceOnUse">
           <path className="plate-gridline" d={`M0 0H${gridPitch}M0 0V${gridPitch}`} />
         </pattern>
-        <pattern id={`${id}-hatch`} width="17" height="17" patternUnits="userSpaceOnUse">
-          <rect width="17" height="17" className="plate-hatch-ground" />
-          <path d="M-1 1L1 -1M-1 18L18 -1M16 18L18 16" className="plate-hatch-line" />
+        <pattern id={`${id}-hatch`} width={hatchPitch} height={hatchPitch} patternUnits="userSpaceOnUse">
+          <rect width={hatchPitch} height={hatchPitch} className="plate-hatch-ground" />
+          <path d={hatchLines} className="plate-hatch-line" />
         </pattern>
         <pattern id={`${id}-reverse`} href={`#${id}-hatch`} patternTransform="translate(2048) scale(-1 1)" />
         <g id={`${id}-object`}>{children}</g>

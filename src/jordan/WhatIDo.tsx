@@ -9,37 +9,29 @@ import { ProductDrawing } from './practice-art/ProductDrawing'
 import { FieldDrawing } from './practice-art/FieldDrawing'
 import { PracticeDrawing } from './practice-art/PracticeDrawing'
 import { DraftingPlate } from './practice-art/DraftingPlate'
-import { BrandPlate, brandProjections } from './practice-art/plates/brand'
-import { ProductPlate, productProjections } from './practice-art/plates/product'
-import { FieldPlate, fieldProjections } from './practice-art/plates/field'
+import { practicePlates } from './practice-art/plates'
 import './what-i-do.css'
 
 const practices = [
   {
     art: 'brand',
-    plate: BrandPlate,
-    projections: brandProjections,
+    ...practicePlates.brand,
     study: swatchFan,
     drawing: BrandDrawing,
-    title: 'Brand engineering',
     description: 'I turn visual identities into websites, type systems, and reusable components.',
   },
   {
     art: 'product',
-    plate: ProductPlate,
-    projections: productProjections,
+    ...practicePlates.product,
     study: interfaceAssembly,
     drawing: ProductDrawing,
-    title: 'Product engineering',
     description: 'I design and build software, from the first working prototype to the interface people use every day.',
   },
   {
     art: 'field',
-    plate: FieldPlate,
-    projections: fieldProjections,
+    ...practicePlates.field,
     study: patchBay,
     drawing: FieldDrawing,
-    title: 'Forward-deployed engineering',
     description: 'I work alongside your team to understand the workflow, build the integration, and get it running in the field.',
   },
 ]
@@ -51,7 +43,7 @@ function practiceIllustration(practice: (typeof practices)[number], variant: str
   if (variant === 'xray') return <PracticeDrawing drawing={practice.drawing} />
   if (variant === 'mechanical') return <HairlineDrawing figure={practice.study} />
   const Plate = practice.plate
-  return <DraftingPlate projections={practice.projections}><Plate /></DraftingPlate>
+  return <DraftingPlate projections={practice.projections} treatment="adaptive"><Plate /></DraftingPlate>
 }
 
 export function WhatIDo() {

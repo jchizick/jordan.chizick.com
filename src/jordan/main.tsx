@@ -10,6 +10,7 @@ import { AxonometricWordmark } from './AxonometricWordmark'
 import { GitHubContributions } from './GitHubContributions'
 import { githubProfile } from './github'
 import { socialLinks } from './social-links'
+import { email, studioName, studioTagline } from './site'
 import { Intro } from './Intro'
 import { JordanMetadataFooter } from './JordanMetadataFooter'
 import { JordanHeader } from './JordanHeader'
@@ -25,9 +26,6 @@ import './projects.css'
 import './testimonials.css'
 import './closing.css'
 
-const email = 'jordan@chizick.com'
-const studioName = 'Jordan Chizick'
-const studioTagline = 'Independent design & engineering studio'
 const sections = [
   { id: 'projects', label: 'Projects' },
   { id: 'testimonials', label: 'Testimonials' },
@@ -130,7 +128,7 @@ function JordanPage() {
         </div>
       </div>
     </main>
-    <JordanMetadataFooter name={studioName} tagline={studioTagline} email={email} />
+    <JordanMetadataFooter />
   </div>
 }
 

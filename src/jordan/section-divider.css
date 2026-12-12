@@ -1,0 +1,9 @@
+/* The preceding section's closing rule forms the top edge of the hatch. */
+.jordan-section-divider {
+  width: 100vw;
+  height: calc(2rem + 1px);
+  margin-inline-start: calc(50% - 50vw);
+  border-block-end: 1px solid var(--cd-line);
+  background: var(--cd-hatch);
+  background-clip: padding-box;
+}

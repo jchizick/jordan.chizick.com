@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { FooterSignature } from './FooterSignature'
 import { githubAccount, githubProfile } from './github'
+import { email, projectsUrl, studioName, studioTagline } from './site'
 import './metadata-footer.css'
 
 const sampleMetadata = {
@@ -29,14 +31,14 @@ function Field({ label, wide, children }: FieldProps) {
   </div>
 }
 
-export function JordanMetadataFooter({ name, tagline, email }: { name: string; tagline: string; email: string }) {
+export function JordanMetadataFooter() {
   const { build, date, registry, host, source, license, typeface, stack, analytics, agentFiles, inspirations } = sampleMetadata
 
   return <footer id="site-footer" className="jordan-metadata">
     <div className="jordan-section-divider" aria-hidden="true" />
     <div className="jordan-metadata-heading">
-      <span>{name}</span>
-      <p>{tagline}</p>
+      <span>{studioName}</span>
+      <p>{studioTagline}</p>
     </div>
     <dl className="jordan-metadata-grid" aria-label="Site metadata">
       <Field label="Crafted by"><a href={githubProfile}>@{githubAccount}</a></Field>
@@ -65,7 +67,7 @@ export function JordanMetadataFooter({ name, tagline, email }: { name: string; t
       <Field label="Links">
         <nav aria-label="Footer links">
           <ul>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href={projectsUrl}>Projects</a></li>
             <li><a href={githubProfile}>GitHub</a></li>
             <li><a href={`mailto:${email}`}>Email Jordan</a></li>
           </ul>
@@ -73,14 +75,14 @@ export function JordanMetadataFooter({ name, tagline, email }: { name: string; t
       </Field>
       <Field label="Approved by">
         <div className="jordan-metadata-approval">
-          <span className="jordan-metadata-signature" aria-hidden="true" />
-          <span>{name}</span>
+          <FooterSignature />
+          <span>{studioName}</span>
         </div>
       </Field>
     </dl>
     <div className="jordan-footer-hatch" aria-hidden="true" />
     <div className="jordan-footer-strip">
-      <span>© 2026 {name}</span>
+      <span>© 2026 {studioName}</span>
       <span>43.6532° N, 79.3832° W</span>
       <span className="jordan-footer-status">ALL SYSTEMS NOMINAL</span>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>

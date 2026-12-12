@@ -1,3 +1,5 @@
+@import './section-divider.css';
+
 .jordan-metadata {
   position: relative;
   width: min(calc(100% - 1rem), var(--cd-column));
@@ -96,6 +98,26 @@
   background: currentColor;
   mask: url('/jordan/signature.svg') left bottom / contain no-repeat;
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .jordan-metadata-signature:is([data-state='waiting'], [data-state='writing']) {
+    background: transparent;
+  }
+  .jordan-metadata-signature svg { display: block; width: 100%; height: 100%; }
+  .jordan-metadata-signature path {
+    visibility: hidden;
+    stroke-dasharray: 1 1;
+    animation-name: jordan-signature-stroke;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+}
+
+@keyframes jordan-signature-stroke {
+  from { visibility: visible; stroke-dashoffset: 1; }
+  to { visibility: visible; stroke-dashoffset: 0; }
+}
+
 .jordan-metadata-approval > :last-child {
   padding-top: .5rem;
   border-top: 1px solid var(--cd-line);
@@ -162,5 +184,5 @@
 
 @media (forced-colors: active) {
   .jordan-metadata-heading > span { color: CanvasText; -webkit-text-stroke: 0; }
-  .jordan-metadata-signature { background: CanvasText; forced-color-adjust: none; }
+  .jordan-metadata-signature { color: CanvasText; forced-color-adjust: none; }
 }

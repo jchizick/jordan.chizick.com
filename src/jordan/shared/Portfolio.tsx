@@ -23,7 +23,7 @@ export function RuledPanel({ title, children, count, description, id }: RuledPan
 function useVisibleMotion(ref: RefObject<HTMLElement | null>, desktopOnly = false, enabled = true) {
   const [running, setRunning] = useState(false)
   useEffect(() => {
-    if (!ref.current || !enabled) return
+    if (!ref.current || !enabled || typeof IntersectionObserver !== 'function') return
     const query = window.matchMedia(`(prefers-reduced-motion: no-preference)${desktopOnly ? ' and (min-width: 40rem)' : ''}`)
     let visible = false
     const update = () => setRunning(visible && query.matches && !document.hidden)
